@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesetzbuch & Bußgeldkatalog</title>
+    <style>
+        :root {
+            --bg-main: #0f0f13;
+            --bg-card: #1c1c21;
+            --bg-section: #15151a;
+            --text-main: #ffffff;
+            --text-muted: #8a8a93;
+            --accent-green: #2ecc71;
+            --accent-orange: #f39c12;
+            --accent-red: #e74c3c;
+            --border-color: #2a2a35;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Miranda Box */
+        .miranda-box {
+            background-color: var(--bg-card);
+            border-left: 4px solid var(--accent-orange);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .miranda-box h3 {
+            color: var(--accent-orange);
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            margin-bottom: 30px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .search-container input:focus {
+            border-color: #555;
+        }
+
+        /* Section Header */
+        .section-box {
+            background-color: var(--bg-section);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+
+        /* Grid & Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .paragraph {
+            color: #5d9cec;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .tags span {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tag-fib { background-color: #333; }
+        .tag-sta { background-color: #4a1c1c; color: #ff6b6b;}
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: #5d9cec;
+            margin-bottom: 15px;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .fine { color: var(--accent-green); }
+        .wanted { color: var(--accent-orange); }
+        .warning { color: var(--accent-red); font-size: 11px; margin-top: 10px; display: block; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="miranda-box">
+        <h3>MIRANDA RECHTE</h3>
+        <p>Sie haben das Recht zu schweigen, alles, was Sie sagen, kann und wird vor Gericht gegen Sie verwendet.<br>
+        Sie haben das Recht, einen Rechtsanwalt zur Fallklärung hinzuzuziehen.<br>
+        Sollten Sie sich keinen Rechtsanwalt leisten können, wird Ihnen einer vom Staat gestellt. Haben Sie Ihre Rechte verstanden?</p>
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Suche nach Delikt, Paragraph oder Gesetz..." onkeyup="filterCards()">
+    </div>
+
+    <div class="section-box">
+        <div class="section-header">
+            <h2>📘 STRAFGESETZBUCH</h2>
+        </div>
+        
+        <div class="grid" id="cardGrid">
+            
+            <div class="card">
+                <div class="card-top">
+                    <span class="paragraph">§8</span>
+                </div>
+                <div class="card-title">HAUSFRIEDENSBRUCH</div>
+                <div class="card-footer">
+                    <span class="fine">💵 15000.00$</span>
+                    <span class="wanted">★ 2 Wanted</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="paragraph">§9</span>
+                </div>
+                <div class="card-title">BELEIDIGUNG</div>
+                <div class="card-subtitle">Antragsdelikt</div>
+                <div class="card-footer">
+                    <span class="fine">💵 30000.00$</span>
+                    <span class="wanted">★ 1 Wanted</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="paragraph">§13</span>
+                    <div class="tags">
+                        <span class="tag-fib">FIB</span>
+                        <span class="tag-sta">StA</span>
+                    </div>
+                </div>
+                <div class="card-title">FREIHEITSBERAUBUNG</div>
+                <div class="card-subtitle">Antragsdelikt</div>
+                <div class="card-footer" style="border: none; padding-bottom: 0;">
+                    <span class="fine">💵 30000.00$</span>
+                    <span class="wanted">★ 4 Wanted</span>
+                </div>
+                <span class="warning">⚠️ Schließt aus: §14, §19 StGB</span>
+            </div>
+
+             <div class="card">
+                <div class="card-top">
+                    <span class="paragraph">§25</span>
+                    <div class="tags">
+                        <span class="tag-sta">StA</span>
+                    </div>
+                </div>
+                <div class="card-title">MORD</div>
+                <div class="card-footer" style="border: none; padding-bottom: 0;">
+                    <span class="fine">💵 125000.00$</span>
+                    <span class="wanted">★ 5 Wanted</span>
+                </div>
+                <span class="warning">⚠️ Schließt aus: §12, 24, 49 StGB</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Simple Search Functionality
+    function filterCards() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('card');
+
+        for (let i = 0; i < cards.length; i++) {
+            let title = cards[i].querySelector('.card-title').innerText.toLowerCase();
+            let paragraph = cards[i].querySelector('.paragraph').innerText.toLowerCase();
+            
+            if (title.includes(input) || paragraph.includes(input)) {
+                cards[i].style.display = "flex";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
